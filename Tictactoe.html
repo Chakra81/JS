@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Tic Tac Toe</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial;
+    }
+
+    .board {
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        gap: 5px;
+        justify-content: center;
+        margin: 20px auto;
+    }
+
+    .cell {
+        width: 100px;
+        height: 100px;
+        border: 2px solid black;
+        font-size: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+</style>
+
+<body>
+
+    <h1>Tic Tac Toe</h1>
+    <h2 id="status">Player X Turn</h2>
+
+    <div class="board">
+        <div class="cell" onclick="play(0)"></div>
+        <div class="cell" onclick="play(1)"></div>
+        <div class="cell" onclick="play(2)"></div>
+        <div class="cell" onclick="play(3)"></div>
+        <div class="cell" onclick="play(4)"></div>
+        <div class="cell" onclick="play(5)"></div>
+        <div class="cell" onclick="play(6)"></div>
+        <div class="cell" onclick="play(7)"></div>
+        <div class="cell" onclick="play(8)"></div>
+    </div>
+
+    <button onclick="resetGame()">Restart</button>
+
+    <script>
+        let board = ["", "", "", "", "", "", "", "", ""];
+        let currentPlayer = "X";
+        let gameOver = false;
+
+        const statusText = document.getElementById("status");
+        const cells = document.getElementsByClassName("cell");
+
+        const winPatterns = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+            [0, 4, 8], [2, 4, 6]          // diagonals
+        ];
+
+        function play(index) {
+            if (board[index] !== "" || gameOver) return;
+
+            board[index] = currentPlayer;
+            cells[index].innerText = currentPlayer;
+
+            if (checkWin()) {
+                statusText.innerText = `Player ${currentPlayer} Wins!`;
+                gameOver = true;
+                return;
+            }
+
+            if (!board.includes("")) {
+                statusText.innerText = "It's a Draw!";
+                gameOver = true;
+                return;
+            }
+
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            statusText.innerText = `Player ${currentPlayer} Turn`;
+        }
+
+        function checkWin() {
+            for (let pattern of winPatterns) {
+                let [a, b, c] = pattern;
+                if (
+                    board[a] &&
+                    board[a] === board[b] &&
+                    board[a] === board[c]
+                ) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function resetGame() {
+            board = ["", "", "", "", "", "", "", "", ""];
+            currentPlayer = "X";
+            gameOver = false;
+            statusText.innerText = "Player X Turn";
+
+            for (let cell of cells) {
+                cell.innerText = "";
+            }
+        }
+
+    </script>
+</body>
+
+</html>
